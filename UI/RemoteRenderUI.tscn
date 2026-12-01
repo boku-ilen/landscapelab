@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c1lmrt7rg1dem"]
+
+[ext_resource type="PackedScene" uid="uid://dq360hhqtol4f" path="res://World/World.tscn" id="1_sqs2y"]
+[ext_resource type="Script" uid="uid://dvg018wnt3pqt" path="res://Tools/RemoteRenderManager.gd" id="2_chs22"]
+
+[node name="RemoteRenderUI" type="Control" unique_id=1203756981]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=734441673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=619490310]
+handle_input_locally = false
+msaa_3d = 1
+scaling_3d_mode = 1
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="World" parent="SubViewportContainer/SubViewport" unique_id=1550443924 instance=ExtResource("1_sqs2y")]
+
+[node name="RemoteRenderManager" type="Node" parent="SubViewportContainer/SubViewport/World" unique_id=843154497 node_paths=PackedStringArray("camera_controller", "layer_renderers_manager", "viewport", "position_manager")]
+script = ExtResource("2_chs22")
+camera_controller = NodePath("../FirstPersonPC")
+layer_renderers_manager = NodePath("../Terrain/LayerRenderers")
+viewport = NodePath("../..")
+position_manager = NodePath("../PositionManager")
+metadata/_custom_type_script = "uid://dvg018wnt3pqt"
+
+[editable path="SubViewportContainer/SubViewport/World"]

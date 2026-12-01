@@ -1,5 +1,5 @@
 extends Node3D
-
+class_name LayerCompositionRenderers
 
 var position_manager: PositionManager :
 	get:
@@ -95,8 +95,8 @@ func update_renderers(center_array):
 			
 			#logger.debug("Child {0} beginning to load".format([renderer.name]))
 
-			#renderer.full_load()
-			#call_deferred("_on_renderer_finished", renderer.name)
+			renderer.full_load()
+			call_deferred("_on_renderer_finished", renderer.name)
 
 
 func get_debug_info():
@@ -125,5 +125,5 @@ func _apply_renderers_data():
 	for renderer in get_children():
 		if renderer is LayerCompositionRenderer:
 			renderer.apply_new_data()
-	
+	logger.info("Loading Done!")
 	emit_signal("loading_finished")

@@ -1,5 +1,5 @@
 extends AbstractPlayer
-
+class_name PlayerController
 #
 # Player Controller with classic first person movement as well as dragging and zooming.
 #
@@ -270,3 +270,6 @@ func set_world_position(world_position):
 	# Start high up to prevent weird looking terrain during a hanging loading frame
 	if new_pos.y == 0.0: new_pos.y = 1000.0
 	teleport(new_pos)
+
+func set_look_direction(dir: Vector2):
+	$Head/Camera3D.global_rotation = Vector3(dir.x, dir.y,0)
