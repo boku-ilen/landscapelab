@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dx4lul1xfe4qk"]
+
+[ext_resource type="Script" uid="uid://du8e3fo1fvw1g" path="res://Tools/RemotePlayer.gd" id="1_0x04j"]
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_03twh"]
+length = 1.65
+
+[node name="RemotePlayerController" type="CharacterBody3D" unique_id=578110963]
+script = ExtResource("1_0x04j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1089307018]
+shape = SubResource("SeparationRayShape3D_03twh")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=576529782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+cull_mask = 33911

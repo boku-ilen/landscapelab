@@ -15,13 +15,15 @@ class ImageRequest:
 	var heading: Vector2
 	var serial_id: int
 	var peer: WebSocketPeer
+	var resolution: Vector2i
 	var processing_stage: RenderProcessingStage = RenderProcessingStage.Teleport
 	var capture: Image = null
-	func _init(image_location: Vector2, camera_heading: Vector2, id: int, requesting_peer: WebSocketPeer) -> void:
+	func _init(image_location: Vector2, camera_heading: Vector2, id: int, requesting_peer: WebSocketPeer, image_dimensions: Vector2i) -> void:
 		location = image_location
 		heading = camera_heading
 		serial_id = id
 		peer = requesting_peer
+		resolution = image_dimensions
 		
 	func _to_string() -> String:
 		return "Request: photo with id " + str(serial_id) + " at " + str(location) + ", heading " + str(heading)
@@ -37,6 +39,10 @@ var current_request: ImageRequest = null
 var processing_stage: RenderProcessingStage
 
 func capture_and_disconnect():
+	for i in range(10):
+		camera_controller.teleport(position_manager.to_engine_coordinates(Vector3(current_request.location.x + randf_range(-5, 5), 0, current_request.location.y + randf_range(-5,5))))
+		await RenderingServer.frame_post_draw
+	camera_controller.teleport(position_manager.to_engine_coordinates(Vector3(current_request.location.x, 0, current_request.location.y)))
 	await RenderingServer.frame_post_draw
 	logger.info("Captured requested frame")
 	current_request.capture = viewport.get_texture().get_image()
@@ -51,6 +57,7 @@ func step_process():
 		# perform teleport to requested location
 		camera_controller.position = position_manager.to_engine_coordinates(Vector3(current_request.location.x, 1000, current_request.location.y))
 		camera_controller.place_onto_ground(false)
+		viewport.size = current_request.resolution
 		# perform camera rotate to requested heading
 		camera_controller.set_look_direction(current_request.heading)
 		current_request.processing_stage = RenderProcessingStage.RenderWait
@@ -58,6 +65,7 @@ func step_process():
 		if !layer_renderers_manager.loading_finished.is_connected(capture_and_disconnect):
 			layer_renderers_manager.loading_finished.connect(capture_and_disconnect)
 		layer_renderers_manager.apply_center(position_manager.get_center())
+		
 		
 	
 		
@@ -105,7 +113,8 @@ func _process(delta: float) -> void:
 				var location := Vector2(packet_obj["location"]["x"], packet_obj["location"]["y"])
 				var heading := Vector2(packet_obj["heading"]["pitch"], packet_obj["heading"]["yaw"])
 				var id = packet_obj["id"]
-				request_queue.append(ImageRequest.new(location, heading, id, peer))
+				var resolution := Vector2i(packet_obj["resolution"][0], packet_obj["resolution"][1])
+				request_queue.append(ImageRequest.new(location, heading, id, peer, resolution))
 	# remove all dead connections
 	_ws_peers = _ws_peers.filter(
 			func (peer): return peer.get_ready_state() != WebSocketPeer.STATE_CLOSED

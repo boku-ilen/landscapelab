@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bf2b3hua4ih1w"]
+
+[ext_resource type="Script" uid="uid://dna34y2fmiur4" path="res://World/World.gd" id="1_fnuoq"]
+[ext_resource type="PackedScene" uid="uid://cejf5c8oyb02b" path="res://World/Environment/WorldEnvironment.tscn" id="2_dtfpp"]
+[ext_resource type="PackedScene" uid="uid://vbxp2lb1dpj" path="res://Layers/LayerCompositionRenderers.tscn" id="3_4j37b"]
+[ext_resource type="PackedScene" uid="uid://codhp1gd8miem" path="res://Layers/LLConfigSetup.tscn" id="5_058dy"]
+[ext_resource type="Script" uid="uid://xfpokec7eppf" path="res://World/PositionManager.gd" id="6_g5c42"]
+[ext_resource type="Script" uid="uid://nwuwmsijkm1p" path="res://World/TimeManager.gd" id="7_p3gpl"]
+[ext_resource type="Script" uid="uid://dt7ykkvv2ytfe" path="res://World/WeatherManager.gd" id="8_wa8bo"]
+[ext_resource type="PackedScene" uid="uid://fdxy3e13umxv" path="res://GameSystem/GameModesConfigurator.tscn" id="9_dc7ps"]
+[ext_resource type="PackedScene" uid="uid://dx4lul1xfe4qk" path="res://Tools/RemotePlayerController.tscn" id="9_fnuoq"]
+[ext_resource type="Script" uid="uid://dvg018wnt3pqt" path="res://Tools/RemoteRenderManager.gd" id="10_dtfpp"]
+
+[node name="World" type="Node3D" unique_id=1550443924]
+script = ExtResource("1_fnuoq")
+
+[node name="WorldEnvironment" parent="." unique_id=1867770897 instance=ExtResource("2_dtfpp")]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=152528163]
+
+[node name="LayerRenderers" parent="Terrain" unique_id=1809265532 instance=ExtResource("3_4j37b")]
+
+[node name="LLConfigSetup" parent="." unique_id=1484603831 instance=ExtResource("5_058dy")]
+
+[node name="PositionManager" type="Node" parent="." unique_id=1043736005]
+script = ExtResource("6_g5c42")
+center_node_path = NodePath("../RemotePlayerController")
+
+[node name="TimeManager" type="Node" parent="." unique_id=96117372]
+script = ExtResource("7_p3gpl")
+
+[node name="WeatherManager" type="Node" parent="." unique_id=1355892300]
+script = ExtResource("8_wa8bo")
+
+[node name="GameModesConfigurator" parent="." unique_id=1589185284 instance=ExtResource("9_dc7ps")]
+
+[node name="RemotePlayerController" parent="." unique_id=578110963 instance=ExtResource("9_fnuoq")]
+
+[node name="RemoteRenderManager" type="Node" parent="." unique_id=1410472747 node_paths=PackedStringArray("camera_controller", "layer_renderers_manager")]
+script = ExtResource("10_dtfpp")
+camera_controller = NodePath("../RemotePlayerController")
+layer_renderers_manager = NodePath("../Terrain/LayerRenderers")
+metadata/_custom_type_script = "uid://dvg018wnt3pqt"
