@@ -1,6 +1,14 @@
 extends Node3D
 class_name ModularBuilding
 
+const roof_mats := [
+		preload("res://Buildings/Components/Roofs/Resources/RoofSlate.tres"),
+		preload("res://Buildings/Components/Roofs/Resources/RoofBarrel.tres"),
+		preload("res://Buildings/Components/Roofs/Resources/RoofFrench.tres")
+	]
+const flat_roof_mat := preload("res://Buildings/Components/Roofs/Resources/RoofPaintedMetal.tres")
+const flat_roof_scene := preload("res://Buildings/Components/Roofs/FlatRoof.tscn")
+
 var metadata_instance: ModularBuildingMetadata
 var graphs_by_floor: Array[BuildingGraphRunner.RunnableNode]
 var feature: GeoFeature
@@ -89,25 +97,18 @@ func construct_with_lod(lod_level: BuildingFactory.BuildingDetail):
 	# roof construction: only at full detail
 	if lod_level == BuildingFactory.BuildingDetail.Full:
 		root_node.visible = false
-
-		# setup old roof
-		var roof_and_material = RoofFactory.prepare_roof(
-				layer_composition,
-				feature,
-				addon_layers,
-				addon_objects,
-				building_metadata,
-				true,
-				{"prefer_pointed_roof": true})
-	
+		
+		# get roof RangeMaterial and color from feature
+		var roof_material_and_color = _get_roof_material_and_color()
+		
 		# slightly randomize footprint for robustness (avoid precise 90° angles, ...)
 		var randomized_footprint: Array[Vector2]
 		randomized_footprint.assign(metadata_instance.footprint.map(
 				func (x): return x + Vector2(rng.randf_range(0.01, 0.02), rng.randf_range(0.01, 0.02))
 		))
 	
-		var roof_mat: StandardMaterial3D = roof_and_material["material"].material0.duplicate()
-		roof_mat.albedo_color = roof_and_material["roof"].color
+		var roof_mat: StandardMaterial3D = roof_material_and_color["material"].material0.duplicate()
+		roof_mat.albedo_color = roof_material_and_color["color"]
 	
 		# compute straight skeleton roof
 		var roof := StraightSkeleton.get_mesh(randomized_footprint, metadata_instance.roof_height * 5, roof_mat, 1)
@@ -139,7 +140,7 @@ func construct_with_lod(lod_level: BuildingFactory.BuildingDetail):
 				"is_refined": false,
 				"height": roof.actual_height,
 				"refine_meshes": [],
-				"color": roof_and_material["roof"].color,
+				"color": roof_material_and_color["color"],
 				"footprint": saved_footprint,
 				"original_footprint": saved_footprint
 			}
@@ -147,13 +148,20 @@ func construct_with_lod(lod_level: BuildingFactory.BuildingDetail):
 		# TODO: Should we do something like this? It would probably be "correct", but seems to make buildings too small
 		# actual_height += roof.mesh.get_aabb().size.y
 		else:
-			# fallback to old roofs otherwise
-			var roof_surface_material_callback: Callable = RoofFactory.set_surface_overrides.bind(roof_and_material["roof"], roof_and_material["material"])
-			var roof_component = roof_and_material["roof"]
+			# fallback to flat roofs otherwise
+			var roof_component = flat_roof_scene.instantiate().with_data(
+					feature.get_id(),
+					addon_layers,
+					addon_objects,
+					building_metadata
+			)
+			roof_component.set_color(roof_material_and_color["color"])
+			roof_component.build(building_metadata.footprint)
+			roof_component.roof_mesh.set_surface_override_material(0, flat_roof_mat.material0)
+			roof_component.roof_mesh.set_surface_override_material(1, flat_roof_mat.material1)
+			
 			root_node.add_child.call_deferred(roof_component)
-			roof_component.build(PackedVector2Array(building_metadata.footprint))
 			roof_component.position.y = actual_height
-			roof_surface_material_callback.call()
 
 		scale.y = clamp((metadata_instance.building_height + building_metadata.roof_height_stdev) / actual_height, 0.65, 1.35)
 	
@@ -245,3 +253,32 @@ func refine_roof(roof: Dictionary)-> Dictionary:
 	roof["refine_meshes"].append(ridge_cap_multimesh)
 	roof["refine_meshes"].append(gutter_multimesh)
 	return roof
+
+## Gets the closest matching roof RangeMaterial and roof color from our feature without creating a full old roof
+func _get_roof_material_and_color():
+	var color := Color(
+		util.str_to_var_or_default(
+				feature.get_attribute(layer_composition.render_info.red_attribute_name), 200) / 255.0,
+		util.str_to_var_or_default(
+				feature.get_attribute(layer_composition.render_info.green_attribute_name), 130) / 255.0,
+		util.str_to_var_or_default(
+				feature.get_attribute(layer_composition.render_info.blue_attribute_name), 130) / 255.0
+	)
+
+	# Increase contrast and saturation
+	color.v *= 0.7
+	color.s *= 1.3
+	var roof_material: RangeMaterial = preload("res://Buildings/Components/Roofs/Resources/RoofSlate.tres")
+	var material_candidates = []
+	for material in roof_mats:
+		if color.h > material.from.h and color.h < material.to.h:
+			material_candidates.append(material)
+
+	if material_candidates.size():
+		roof_material = material_candidates[hash(feature.get_id()) % material_candidates.size()]
+	
+	return {
+		"color": color,
+		"material": roof_material
+	}
+		
