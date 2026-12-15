@@ -276,7 +276,7 @@ static func _build_simplified_mesh(building_root: Node3D, metadata: ModularBuild
 static func _build_billboard_object(root_node: Node3D, metadata: ModularBuildingMetadata, materials_by_name: Dictionary[String, Material] = {}):
 	var billboard_instance := billboard_template.instantiate() as BuildingBillboard
 
-	var height := 0.5
+	var height := 0.0
 	var num_floor = 0
 	
 	# determine proper number of floors to tile to
