@@ -215,7 +215,7 @@ static func _build_simplified_mesh(building_root: Node3D, metadata: ModularBuild
 	var footprint_verts := metadata.footprint
 	if not Geometry2D.is_polygon_clockwise(footprint_verts):
 		footprint_verts.reverse()
-	var height := 0.5
+	var height := 0.0
 	var checked_floor = 0
 	
 	while height < metadata.building_height:
