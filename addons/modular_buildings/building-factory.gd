@@ -247,13 +247,15 @@ static func _build_simplified_mesh(building_root: Node3D, metadata: ModularBuild
 	roof_arrays.resize(generated_mesh.ARRAY_MAX)
 	
 	var triangulated_footprint := Geometry2D.triangulate_polygon(footprint_verts)
-	var roof_tris: PackedVector3Array
-	for vert_ref in triangulated_footprint:
-		var tri_vert = footprint_verts[vert_ref]
-		roof_tris.push_back(Vector3(tri_vert.x, height, tri_vert.y))
-	roof_arrays[generated_mesh.ARRAY_VERTEX] = roof_tris
-	
-	generated_mesh.add_surface_from_arrays(generated_mesh.PRIMITIVE_TRIANGLES, roof_arrays)
+	if len(triangulated_footprint) > 0:
+		# we only construct the triangulated roof if triangulate_polygon returns a valid array
+		var roof_tris: PackedVector3Array
+		for vert_ref in triangulated_footprint:
+			var tri_vert = footprint_verts[vert_ref]
+			roof_tris.push_back(Vector3(tri_vert.x, height, tri_vert.y))
+		roof_arrays[generated_mesh.ARRAY_VERTEX] = roof_tris
+		
+		generated_mesh.add_surface_from_arrays(generated_mesh.PRIMITIVE_TRIANGLES, roof_arrays)
 	#generated_mesh.regen_normal_maps()
 	generated_mesh.surface_set_material(0, simple_mesh_material)#materials_by_name["Wall_Primary"])
 	
