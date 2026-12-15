@@ -15,7 +15,8 @@ var last_instance = null
 var addon_layers: Dictionary
 var addon_objects = {}
 
-var full_defer_flag := false
+# Is the newly generated LOD ready to be displayed? Processed at first _process after full generation
+var next_instance_ready := false
 
 var refine_ridge_meshes = [
 	preload("res://Buildings/Components/Roofs/Resources/RidgeCap_Rect_Large.obj"),
@@ -44,8 +45,8 @@ func _init(modular_metadata: ModularBuildingMetadata, geo_metadata: BuildingMeta
 	construct_with_lod(BuildingFactory.BuildingDetail.Billboard)
 	
 func _process(delta: float) -> void:
-	if full_defer_flag and current_instance:
-		full_defer_flag = false
+	if next_instance_ready and current_instance:
+		next_instance_ready = false
 		current_instance.visible = true
 		if last_instance:
 			remove_child(last_instance)
@@ -160,7 +161,7 @@ func construct_with_lod(lod_level: BuildingFactory.BuildingDetail):
 	if current_instance != null:
 		last_instance = current_instance
 	current_instance = root_node
-	full_defer_flag = true
+	next_instance_ready = true
 
 
 func refine_roof(roof: Dictionary)-> Dictionary:
