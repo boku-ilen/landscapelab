@@ -46,6 +46,10 @@ static func build_building(building_root: Node3D, metadata: ModularBuildingMetad
 	if level_of_detail == BuildingDetail.Billboard:
 		return _build_billboard_object(building_root, metadata, materials_by_name)
 	
+	return _build_full_mesh(building_root,metadata,node_graphs_by_floor,sources, materials_by_name, geo_feature)
+	
+
+static func _build_full_mesh(building_root: Node3D, metadata:ModularBuildingMetadata, node_graphs_by_floor: Array[BuildingGraphRunner.RunnableNode] = [], sources: Dictionary[String, NodeDataSource] = {}, materials_by_name: Dictionary[String, Material] = {}, geo_feature = null):
 	var rng = RandomNumberGenerator.new()
 	rng.seed = geo_feature.get_id()
 	
