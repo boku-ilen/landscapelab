@@ -14,3 +14,4 @@ shape = SubResource("SeparationRayShape3D_03twh")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=576529782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 cull_mask = 33911
+fov = 66.5

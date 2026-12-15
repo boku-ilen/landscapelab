@@ -5,7 +5,7 @@ const SERVER_PORT := 4242
 var _tcp_server := TCPServer.new()
 var _ws_peers: Array[WebSocketPeer] = []
 
-@export var camera_controller: AbstractPlayer
+@export var camera_controller: RemotePlayer
 @export var layer_renderers_manager: LayerCompositionRenderers
 @export var viewport: SubViewport
 @export var position_manager: PositionManager
@@ -18,12 +18,14 @@ class ImageRequest:
 	var resolution: Vector2i
 	var processing_stage: RenderProcessingStage = RenderProcessingStage.Teleport
 	var capture: Image = null
-	func _init(image_location: Vector2, camera_heading: Vector2, id: int, requesting_peer: WebSocketPeer, image_dimensions: Vector2i) -> void:
+	var fov: float = 90.0
+	func _init(image_location: Vector2, camera_heading: Vector2, id: int, requesting_peer: WebSocketPeer, image_dimensions: Vector2i, cam_fov = 90.0) -> void:
 		location = image_location
 		heading = camera_heading
 		serial_id = id
 		peer = requesting_peer
 		resolution = image_dimensions
+		fov = cam_fov
 		
 	func _to_string() -> String:
 		return "Request: photo with id " + str(serial_id) + " at " + str(location) + ", heading " + str(heading)
@@ -60,6 +62,7 @@ func step_process():
 		viewport.size = current_request.resolution
 		# perform camera rotate to requested heading
 		camera_controller.set_look_direction(current_request.heading)
+		camera_controller.set_fov(current_request.fov)
 		current_request.processing_stage = RenderProcessingStage.RenderWait
 		# check if all renderers are done, take screenshot and advance stage if yes
 		if !layer_renderers_manager.loading_finished.is_connected(capture_and_disconnect):
@@ -114,7 +117,10 @@ func _process(delta: float) -> void:
 				var heading := Vector2(packet_obj["heading"]["pitch"], packet_obj["heading"]["yaw"])
 				var id = packet_obj["id"]
 				var resolution := Vector2i(packet_obj["resolution"][0], packet_obj["resolution"][1])
-				request_queue.append(ImageRequest.new(location, heading, id, peer, resolution))
+				var req_fov = 90
+				if "fov" in packet_obj.keys():
+					req_fov = packet_obj["fov"]
+				request_queue.append(ImageRequest.new(location, heading, id, peer, resolution, req_fov))
 	# remove all dead connections
 	_ws_peers = _ws_peers.filter(
 			func (peer): return peer.get_ready_state() != WebSocketPeer.STATE_CLOSED
