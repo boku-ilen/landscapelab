@@ -841,7 +841,7 @@ static func calculate(vertices: Array[Vector2], partial_bisectors: Array[Bisecto
 	return result
 
 ## create a roof mesh from footprint and height, offsetting outwards by initial_offset and applying material
-static func get_mesh(footprint: Array[Vector2], height_scale: float, material: Material, initial_offset: float)->RoofMeshInfo:
+static func get_mesh(footprint: Array[Vector2], height_scale: float, material: Material, initial_offset: float, force_height_to_scale: bool = true)->RoofMeshInfo:
 	var mesh := ArrayMesh.new()
 	var scaled_footprint: Array[Vector2]
 	
@@ -881,11 +881,14 @@ static func get_mesh(footprint: Array[Vector2], height_scale: float, material: M
 		
 		# transfer UV and vertex coordinates at original scale
 		st.set_uv(Vector2(tri_uvs[p_i].x * overall_length + skeleton_result.vertex_uv_addends_unscaled[p_i] * overall_length, skeleton_result.max_t - tri_uvs[p_i].y / (skeleton_result.max_t)))# * (1 - (tri_uvs[p_i].y / (res.vertex_uv_scales[p_i] * 0.5))), tri_uvs[p_i].y / (res.max_t)))
-		p.y /= skeleton_result.max_t#200.0
+		if force_height_to_scale:
+			p.y /= skeleton_result.max_t
+		else:
+			p.y /= 200.0
 		p.x /= 200.0
 		p.z /= 200.0
-		
-		p.y *= height_scale
+		if force_height_to_scale:
+			p.y *= height_scale
 		max_height = max(max_height, p.y)
 		
 		st.set_smooth_group(-1)
@@ -916,7 +919,7 @@ static func get_mesh(footprint: Array[Vector2], height_scale: float, material: M
 	rmi.broken = skeleton_result.probably_broken
 	
 	# mesh is also likely broken if the highest vert is above the given height
-	if max_height > height_scale * 1.2:
+	if max_height > height_scale * 1.2 and force_height_to_scale:
 		rmi.broken = true
 	rmi.actual_height = max_height
 	
