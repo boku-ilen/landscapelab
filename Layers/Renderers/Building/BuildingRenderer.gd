@@ -195,18 +195,17 @@ func refine_load():
 	
 	# forget all deleted buildings
 	loaded_buildings = loaded_buildings.filter(
-		func(b): return is_instance_valid(b)
+		func(b): return b != null and is_instance_valid(b)
 	)
 	
 	# check whether buildings have the correct LOD, otherwise update them
-	if loaded_buildings.size() > 0:
-		for building in loaded_buildings:
-			var distance := building.position.distance_to(position_manager.center_node.position)
-			for lod_level in [BuildingFactory.BuildingDetail.Full, BuildingFactory.BuildingDetail.SimpleMesh, BuildingFactory.BuildingDetail.Billboard]:
-				if distance < lod_distances[lod_level]:
-					if building.last_lod != lod_level:
-						building.construct_with_lod(lod_level)
-					break
+	for building in loaded_buildings:
+		var distance := building.position.distance_to(position_manager.center_node.position)
+		for lod_level in [BuildingFactory.BuildingDetail.Full, BuildingFactory.BuildingDetail.SimpleMesh, BuildingFactory.BuildingDetail.Billboard]:
+			if distance < lod_distances[lod_level]:
+				if building.last_lod != lod_level:
+					building.construct_with_lod(lod_level)
+				break
 	
 	mutex.unlock()
 	
