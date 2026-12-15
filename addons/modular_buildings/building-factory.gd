@@ -250,10 +250,14 @@ static func _build_simplified_mesh(building_root: Node3D, metadata: ModularBuild
 	if len(triangulated_footprint) > 0:
 		# we only construct the triangulated roof if triangulate_polygon returns a valid array
 		var roof_tris: PackedVector3Array
+		var roof_normals: PackedVector3Array
 		for vert_ref in triangulated_footprint:
 			var tri_vert = footprint_verts[vert_ref]
 			roof_tris.push_back(Vector3(tri_vert.x, height, tri_vert.y))
+			roof_normals.push_back(Vector3(0,1,0))
 		roof_arrays[generated_mesh.ARRAY_VERTEX] = roof_tris
+		roof_arrays[generated_mesh.ARRAY_NORMAL] = roof_normals
+		# UVs are not currently necessary since the roof is untextured
 		
 		generated_mesh.add_surface_from_arrays(generated_mesh.PRIMITIVE_TRIANGLES, roof_arrays)
 	#generated_mesh.regen_normal_maps()
