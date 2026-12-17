@@ -3,8 +3,8 @@ class_name BuildingFactory
 
 
 const hinge_material: ShaderMaterial = preload("res://addons/modular_buildings/Material/hinge_corner.tres")
-const billboard_template: PackedScene = preload("res://Layers/Renderers/Building/BuildingBillboardBase.tscn")
-const simple_mesh_material: ShaderMaterial = preload("res://Layers/Renderers/Building/SimpleBuildingMat.tres")
+const billboard_template: PackedScene = preload("res://addons/modular_buildings/BuildingBillboardBase.tscn")
+const simple_mesh_material: ShaderMaterial = preload("res://addons/modular_buildings/Material/SimpleBuildingMat.tres")
 
 # How much the building blocks may be scaled before using spacers
 const MIN_SCALE := 0.9

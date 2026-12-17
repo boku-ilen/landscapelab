@@ -1,28 +1,28 @@
 [gd_scene format=3 uid="uid://bkj4hj1d856mx"]
 
-[ext_resource type="Script" uid="uid://bsfeavnyfxo32" path="res://Layers/Renderers/Building/BuildingBillboard.gd" id="1_ih56k"]
-[ext_resource type="Shader" uid="uid://bkjidupqkyomr" path="res://Layers/Renderers/Building/FloorTiledBillboard.gdshader" id="2_4faar"]
-[ext_resource type="Texture2D" uid="uid://b8otwpf8100d" path="res://Resources/Textures/Buildings/facade/plaster_white.jpg" id="3_k2ni5"]
-[ext_resource type="Shader" uid="uid://ckj0goci1fmiv" path="res://Layers/Renderers/Building/RoofStretchedBillboard.gdshader" id="4_5u80k"]
-[ext_resource type="Texture2D" uid="uid://dpdtcn387vhyd" path="res://Layers/Renderers/Building/simple_roof_billboard.svg" id="4_k2ni5"]
+[ext_resource type="Script" uid="uid://bsfeavnyfxo32" path="res://addons/modular_buildings/BuildingBillboard.gd" id="1_ih56k"]
+[ext_resource type="Shader" uid="uid://bkjidupqkyomr" path="res://addons/modular_buildings/Shader/FloorTiledBillboard.gdshader" id="2_8jtqb"]
+[ext_resource type="Texture2D" uid="uid://c70t0xodxr3e8" path="res://addons/modular_buildings/Textures/plaster_white.jpg" id="3_icvke"]
+[ext_resource type="Shader" uid="uid://ckj0goci1fmiv" path="res://addons/modular_buildings/Shader/RoofStretchedBillboard.gdshader" id="4_5u80k"]
+[ext_resource type="Texture2D" uid="uid://dpdtcn387vhyd" path="res://addons/modular_buildings/Textures/simple_roof_billboard.svg" id="4_k2ni5"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5u80k"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1b6rw"]
 render_priority = 0
-shader = ExtResource("2_4faar")
-shader_parameter/texture_albedo = ExtResource("3_k2ni5")
-shader_parameter/albedo_texture_size = Vector2i(84, 159)
-shader_parameter/point_size = 0.10000000149012
+shader = ExtResource("2_8jtqb")
+shader_parameter/texture_albedo = ExtResource("3_icvke")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
 shader_parameter/roughness = 0.0
 shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
 shader_parameter/specular = 0.0
 shader_parameter/metallic = 0.0
-shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_scale = Vector3(0, 0, 0)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(0, 0, 0)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [sub_resource type="QuadMesh" id="QuadMesh_03twh"]
-material = SubResource("ShaderMaterial_5u80k")
+material = SubResource("ShaderMaterial_1b6rw")
 size = Vector2(2.8, 2.8)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mfwm4"]

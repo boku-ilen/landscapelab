@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpdtcn387vhyd"
-path.s3tc="res://.godot/imported/simple_roof_billboard.svg-ec093c897a0f98031e29361762b5f85c.s3tc.ctex"
+path.s3tc="res://.godot/imported/simple_roof_billboard.svg-71dfd0e9426234a1a901edd573a643fc.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Layers/Renderers/Building/simple_roof_billboard.svg"
-dest_files=["res://.godot/imported/simple_roof_billboard.svg-ec093c897a0f98031e29361762b5f85c.s3tc.ctex"]
+source_file="res://addons/modular_buildings/Textures/simple_roof_billboard.svg"
+dest_files=["res://.godot/imported/simple_roof_billboard.svg-71dfd0e9426234a1a901edd573a643fc.s3tc.ctex"]
 
 [params]
 
