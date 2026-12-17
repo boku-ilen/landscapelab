@@ -1,6 +1,6 @@
 extends FeatureLayerCompositionRenderer
 
-@export var check_roof_type := true
+@export var check_roof_type := false
 
 var node_types = preload("res://addons/building_graph_editor/BuildingGraphSystem/node_types.json")
 var selector_node_types = preload("res://addons/building_graph_editor/BuildingGraphSystem/selector_node_types.json")
@@ -110,6 +110,7 @@ func load_feature_instance(feature: GeoFeature):
 		original_metadata = modular_definition_by_name[selected_definition] as ModularBuildingMetadata
 	
 	modular_metadata_instance.floor_definitions = original_metadata.floor_definitions
+	
 	var building_metadata = BuildingMetadata.new(feature, center, layer_composition.render_info)
 	
 	# door locations from point features in door_layer

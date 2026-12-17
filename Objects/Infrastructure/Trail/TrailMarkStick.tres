@@ -1,0 +1,41 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://on5vo4ijn6ly"]
+
+[ext_resource type="Texture2D" uid="uid://55snrjtg6n8e" path="res://Assets/Artificial/Infrastructure/Roads/Trails/marking_stick.jpg" id="1_juueo"]
+[ext_resource type="Texture2D" uid="uid://btoxv703olmes" path="res://Assets/Artificial/Infrastructure/Roads/Trails/marking_stick_normal.jpg" id="2_kml4g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lohw8"]
+albedo_texture = ExtResource("1_juueo")
+roughness = 0.7
+normal_enabled = true
+normal_texture = ExtResource("2_kml4g")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ge86m"]
+_surfaces = [{
+"aabb": AABB(-0.05, -0.5, -0.05, 0.1, 1.5, 0.1),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAAADAAQAAgAFAAMAAgABAAUAAwAGAAQAAwAFAAYABAAHAAAAAAAHAAEABAAGAAcAAQAIAAUABgAJAAcABwAKAAEAAQAKAAgABwAJAAoABQAIAAsABQALAAYACgALAAgABgALAAkACQALAAoA"),
+"name": "Cube",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAD/////AAAAAP9///8AAAAA//8AAAAA/////wAAAAD///////8AAAAA/38AAAAA////fwAAAAD///9///8AAAAAAAD//wAA//8AAAAAAAD//wAA//8AAAAAAAAAAAAA")
+}]
+blend_shape_mode = 0
+
+[resource]
+_surfaces = [{
+"aabb": AABB(-0.05, -0.5, -0.05, 0.1, 1.5, 0.1),
+"attribute_data": PackedByteArray("mnsAAJp7///iXAAA4lz//+JcAADiXP//Kj4AACo+//8qPgAAKj7//3IfAAByH///ch8AAHIf//+5AAAAuQD//9JsxYHSbKNf9I7FgfSOo1/SbOej0mzFgfSO56P0jsWB4J4AAOCe//8ogAAAKID//5i9AACYvf//4J4AAOCe//9R3AAAUdz//5i9AACYvf//CfsAAAn7//9R3AAAUdz//w=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcA"),
+"material": SubResource("StandardMaterial3D_lohw8"),
+"name": "Cube",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("AAD//////78AAP9/////vwAA//8AAP+/AAD/fwAA/78AAP//AAD//wAA/38AAP///////wAA//////9/AAD///////8AAP+/////fwAA/7//////////v////3////+/////////AID///9///8AgAAA/////wCAAAD/f///AID//wAAAABU1QAAAAAAAFTV//8AAP//VNUAAAAA//9U1QAA//8AAFTV/////wAAVNUAAP////9U1f///////1TV////f///AID//wAA//8AgAAA/3///wCAAAAAAP//AID///9/AAD/v///AAAAAP+/////f////7///wAA////vwAA/38AAP//AAAAAAAA//////9/AAD/////AAAAAP//AAD/f////78AAAAA////vwAA/38AAP+/AAAAAAAA/7//f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f////3////9/////f///qipU1aoqVNWqKlTVqipU1aqqqqqqqqqqqqqqqqqqqqr/f////3////9/////f////38AAP9/AAD/fwAA/38AAP9/////f////3////9/////f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ge86m")
